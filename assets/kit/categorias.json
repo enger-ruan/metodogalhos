@@ -1,0 +1,20 @@
+{
+  "categorias": {
+    "RG": {"nome": "Regras", "sinonimos": ["regra", "norma", "padrao", "politica", "convencao"]},
+    "IDE": {"nome": "Ideias", "sinonimos": ["ideia", "proposta", "possibilidade", "alternativa", "hipotese"]},
+    "OBJ": {"nome": "Objetivos", "sinonimos": ["objetivo", "meta", "requisito", "resultado esperado"]},
+    "RIS": {"nome": "Riscos e premissas", "sinonimos": ["risco", "premissa", "suposicao", "ameaca", "incerteza"]}
+  },
+  "subcategorias": {
+    "NEG": {"nome": "Negócio e produto", "sinonimos": ["negocio", "produto", "escopo", "visao", "usuario", "cliente", "funcionalidade", "glossario"]},
+    "RES": {"nome": "Restrições", "sinonimos": ["restricao", "limite", "prazo", "orcamento", "compliance"]},
+    "ARQ": {"nome": "Arquitetura", "sinonimos": ["arquitetura", "componente", "modulo", "integracao", "servico", "stack", "api"]},
+    "DAD": {"nome": "Dados", "sinonimos": ["dados", "banco", "modelo de dados", "entidade", "tabela", "pipeline", "etl"]},
+    "QUA": {"nome": "Qualidade", "sinonimos": ["qualidade", "desempenho", "performance", "disponibilidade", "confiabilidade", "escalabilidade", "usabilidade", "manutenibilidade"]},
+    "SEG": {"nome": "Segurança e privacidade", "sinonimos": ["seguranca", "autenticacao", "autorizacao", "privacidade", "lgpd", "criptografia", "segredo"]},
+    "INF": {"nome": "Infraestrutura e entrega", "sinonimos": ["infraestrutura", "deploy", "ci", "cd", "ambiente", "hospedagem", "nuvem"]},
+    "OBS": {"nome": "Observabilidade", "sinonimos": ["observabilidade", "log", "metrica", "monitoramento", "alerta", "rastreamento"]},
+    "TST": {"nome": "Testes", "sinonimos": ["teste", "testes", "qa", "cobertura", "automacao de testes"]},
+    "UX": {"nome": "Experiência e interface", "sinonimos": ["ux", "ui", "interface", "design", "tela", "acessibilidade"]}
+  }
+}
