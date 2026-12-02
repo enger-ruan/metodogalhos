@@ -31,7 +31,7 @@ Na raiz do projeto, verifique:
 - **Não existe, e há MDs ou código:** é a situação B, projeto em andamento.
 - **Não existe e a pasta está vazia ou quase:** é a situação A, projeto novo.
 
-Diga à pessoa em uma frase o que encontrou e o que propõe fazer. Pergunte também quais IAs ela usa no projeto: Claude Code, Cursor, Antigravity, Gemini, Copilot.
+Diga à pessoa em uma frase o que encontrou e o que propõe fazer. Pergunte também quais IAs ela usa no projeto: Claude Code, Codex, Cursor, Antigravity, Gemini, Copilot.
 
 ## 2. Situação A: projeto novo
 
@@ -45,7 +45,7 @@ Passo a passo (modo rápido ou completo):
 
 1. Se a pasta não estiver no git, rode `git init`. O git é o que liga cada etapa ao código.
 2. Rode `python "<pasta desta skill>/scripts/instalar.py" . --ferramentas <as que ela usa>`.
-   - Ele instala `contexto/`, AGENTS.md, CLAUDE.md, os hooks e o pre-commit.
+   - Ele instala `contexto/`, AGENTS.md, CLAUDE.md, os hooks e o pre-commit. Os hooks são do Claude Code; nas outras IAs, quem segura as regras é o pre-commit e o próprio ctx.
    - Cada ferramenta ganha um arquivo de instrução que só aponta para o AGENTS.md.
    - Ferramenta sem modelo pronto: crie o arquivo dela com a frase que o instalador mostra.
 3. Rode `python contexto/ctx.py descoberta --iniciar --modo rapido` (3 fases) ou `python contexto/ctx.py descoberta --iniciar` (10 fases). Ele cria a implantação IMP-ARQ-0001.
@@ -212,7 +212,7 @@ Inteligência sozinha não acumula; acumula o que fica gravado e revisado. A con
 ## 8. Skills do projeto
 
 - **Quando criar:** só para um procedimento repetido com passos fixos, por exemplo "criar endpoint seguindo RG-SEG-0002". Conhecimento não vira skill, vira característica.
-- **Onde fica:** `.claude/skills/<nome>/SKILL.md`. Para criar ou melhorar com qualidade, use a skill `skill-creator` se estiver disponível.
+- **Onde fica:** `.agents/skills/<nome>/SKILL.md`, a pasta do padrão aberto de skills, lida por Codex, Gemini CLI, Copilot e Cursor. No Claude Code, use `.claude/skills/<nome>/SKILL.md`. Para criar ou melhorar com qualidade, use a skill `skill-creator` se estiver disponível.
 - **Como ligar:** `ctx editar <ID> skills=<nome>` no MD que a usa. O pacote mostra as skills indicadas. `ctx skills` mostra as citadas, as que não foram encontradas e as que nenhum MD usa.
 - **Mantenha poucas e com descrição curta.** O nome e a descrição de cada skill entram em toda sessão, então skill duplicada é custo fixo à toa.
 

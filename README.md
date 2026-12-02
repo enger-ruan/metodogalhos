@@ -1,6 +1,8 @@
 # Método Galhos
 
-Skill para o [Claude Code](https://claude.com/claude-code) que organiza projetos feitos com IA pelo **Método Galhos**: o contexto do projeto mora no projeto, em arquivos Markdown versionados, e não no chat.
+Skill para qualquer IA que organiza projetos feitos com IA pelo **Método Galhos**: o contexto do projeto mora no projeto, em arquivos Markdown versionados, e não no chat.
+
+Ela segue o padrão aberto de skills ([Agent Skills](https://agentskills.io), o formato `SKILL.md`), lido por Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor e outras ferramentas. Numa IA sem suporte a skills, o instalador e o `AGENTS.md` fazem o mesmo trabalho.
 
 Em vez de explicar tudo de novo a cada conversa, o projeto guarda:
 
@@ -15,27 +17,40 @@ Assim cada sessão começa limpa, lê só o que a etapa precisa e termina com te
 
 ## Requisitos
 
-- Claude Code
+- Uma IA que trabalhe nos arquivos do projeto (Claude Code, Codex, Gemini CLI, Copilot, Cursor, Antigravity ou outra)
 - Python 3 (testado com 3.14)
 - git 2.21 ou mais novo
 
 ## Instalação
 
-Clone o repositório direto na pasta de skills do Claude Code:
+Clone o repositório na pasta de skills da sua IA. Cada ferramenta procura num lugar:
+
+| Ferramenta | Pasta de skills (pessoal) |
+|---|---|
+| Codex, Gemini CLI, GitHub Copilot, Cursor e outras do padrão aberto | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
 
 ```bash
-# macOS e Linux
+# macOS e Linux: padrão aberto
+git clone https://github.com/enger-ruan/metodogalhos.git ~/.agents/skills/metodogalhos
+# Claude Code
 git clone https://github.com/enger-ruan/metodogalhos.git ~/.claude/skills/metodogalhos
 ```
 
 ```powershell
-# Windows (PowerShell)
+# Windows (PowerShell): padrão aberto
+git clone https://github.com/enger-ruan/metodogalhos.git "$env:USERPROFILE\.agents\skills\metodogalhos"
+# Claude Code
 git clone https://github.com/enger-ruan/metodogalhos.git "$env:USERPROFILE\.claude\skills\metodogalhos"
 ```
 
-Abra uma sessão nova do Claude Code. A skill entra sozinha quando você fala em começar um projeto, planejar arquitetura ou continuar um projeto que já tem a pasta `contexto/`.
+Usa mais de uma IA? Clone nas duas pastas. Para deixar a skill dentro de um projeto, para todo o time, use `.agents/skills/metodogalhos` (ou `.claude/skills/metodogalhos`) na raiz dele. As pastas lidas variam conforme a versão de cada ferramenta; na dúvida, confira a documentação dela.
 
-Para atualizar: `git pull` dentro da pasta da skill. Depois, em cada projeto que já usa o método, peça "atualiza o método neste projeto" (ou rode `python ~/.claude/skills/metodogalhos/scripts/instalar.py .`), para trocar o `contexto/ctx.py` pela versão nova. O instalador nunca apaga nem sobrescreve o que é do projeto.
+Abra uma sessão nova. A skill entra sozinha quando você fala em começar um projeto, planejar arquitetura ou continuar um projeto que já tem a pasta `contexto/`.
+
+**IA sem suporte a skills** (ChatGPT, Gemini no navegador, outras): rode o instalador você mesmo, como em [Usando sem skills](#usando-sem-skills). O `AGENTS.md` que ele cria guia qualquer IA. Se a ferramenta permitir anexar arquivos, mande também o `SKILL.md` e peça para ela seguir o roteiro.
+
+Para atualizar: `git pull` dentro da pasta da skill. Depois, em cada projeto que já usa o método, peça "atualiza o método neste projeto" (ou rode `python <pasta da skill>/scripts/instalar.py .`), para trocar o `contexto/ctx.py` pela versão nova. O instalador nunca apaga nem sobrescreve o que é do projeto.
 
 ## Como usar
 
@@ -73,8 +88,8 @@ No nível 2 ou 3, o instalador cria:
 ```text
 seu-projeto/
 ├── AGENTS.md              # instruções para qualquer IA (seção entre marcadores)
-├── CLAUDE.md              # importa o AGENTS.md
-├── .claude/settings.json  # hooks: travam índices e regras durante uma etapa
+├── CLAUDE.md              # faz o Claude Code ler o AGENTS.md
+├── .claude/settings.json  # hooks do Claude Code: travam índices e regras durante uma etapa
 └── contexto/
     ├── ctx.py             # a ferramenta (python contexto/ctx.py --help)
     ├── caracteristicas/   # como o projeto é hoje
@@ -84,15 +99,15 @@ seu-projeto/
     └── indices/           # gerado pelo ctx; não edite
 ```
 
-Também configura um pre-commit do git que valida a estrutura. Nada do projeto é apagado.
+Também configura um pre-commit do git que valida a estrutura, em qualquer IA. Com `--ferramentas`, cria o arquivo de instrução de cada uma apontando para o `AGENTS.md` (`gemini`, `cursor`, `copilot`; `codex` e `opencode` já leem o `AGENTS.md` direto). Nada do projeto é apagado.
 
-## Usando sem o Claude Code
+## Usando sem skills
 
-O script funciona sozinho:
+O instalador e o `ctx` são Python puro e funcionam sem nenhuma IA:
 
 ```bash
-python ~/.claude/skills/metodogalhos/scripts/instalar.py caminho/do/projeto --ferramentas cursor,gemini,copilot
-python ~/.claude/skills/metodogalhos/scripts/instalar.py caminho/do/projeto --enxuto   # nível 1
+python <pasta da skill>/scripts/instalar.py caminho/do/projeto --ferramentas codex,cursor,gemini,copilot
+python <pasta da skill>/scripts/instalar.py caminho/do/projeto --enxuto   # nível 1
 ```
 
 Depois, `python contexto/ctx.py resumo`, `proxima`, `pacote <ETAPA>` e `concluir <ETAPA>` cobrem o ciclo de uma etapa. O `AGENTS.md` explica o resto para qualquer IA.
@@ -100,7 +115,7 @@ Depois, `python contexto/ctx.py resumo`, `proxima`, `pacote <ETAPA>` e `concluir
 ## Estrutura da skill
 
 ```text
-SKILL.md            # o roteiro que o Claude segue
+SKILL.md            # o roteiro que a IA segue
 scripts/instalar.py # instala ou atualiza o método num projeto
 assets/kit/         # ctx.py, AGENTS.md e modelos do nível 2
 assets/enxuto/      # os 5 arquivos do nível 1

@@ -51,6 +51,7 @@ def ferramentas(aponta):
 
 
 FERRAMENTAS = ferramentas(APONTA)
+LEEM_AGENTS = ("codex", "opencode")  # leem o AGENTS.md direto, sem arquivo próprio
 
 
 def escrever(p, texto):
@@ -83,6 +84,9 @@ def importar_no_claude(raiz, feito):
 def apontar_ferramentas(raiz, lista, feito, avisos, aponta=APONTA):
     modelos = ferramentas(aponta)
     for nome in [x.strip().lower() for x in lista.split(",") if x.strip()]:
+        if nome in LEEM_AGENTS:
+            feito.append(f"{nome}: lê o AGENTS.md direto, nada a criar")
+            continue
         if nome not in modelos:
             avisos.append(f"ferramenta '{nome}' sem modelo pronto: crie o arquivo de instrução dela com a frase: {aponta}")
             continue
@@ -151,7 +155,7 @@ def main():
                     help="nível 1: só AGENTS.md + regras/, planos/ e decisoes/, sem contexto/ nem scripts")
     ap.add_argument("--git-init", action="store_true", help="roda git init se o projeto ainda não estiver no git")
     ap.add_argument("--sem-hooks", action="store_true", help="não configura hooks do Claude Code")
-    ap.add_argument("--ferramentas", default="", help="outras IAs usadas no projeto: " + ", ".join(FERRAMENTAS))
+    ap.add_argument("--ferramentas", default="", help="outras IAs usadas no projeto: " + ", ".join(list(FERRAMENTAS) + list(LEEM_AGENTS)))
     a = ap.parse_args()
 
     raiz = Path(a.raiz).resolve()

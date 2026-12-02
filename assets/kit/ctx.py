@@ -188,7 +188,8 @@ SECOES_ARQUITETURA = [
 
 
 def skill_existe(nome):
-    for base in (RAIZ / ".claude" / "skills", RAIZ / ".agents" / "skills", RAIZ / "skills", Path.home() / ".claude" / "skills"):
+    for base in (RAIZ / ".claude" / "skills", RAIZ / ".agents" / "skills", RAIZ / "skills",
+                 Path.home() / ".claude" / "skills", Path.home() / ".agents" / "skills"):
         if (base / nome / "SKILL.md").exists():
             return base / nome
     return None
@@ -1519,7 +1520,7 @@ def validar(docs=None, reg=None, verificar_indices=True):
     if ciclo:
         erros.append("dependências em ciclo: " + " -> ".join(ciclo))
     for sk, quem in sorted(skills_faltando.items()):
-        avisos.append(f"skill '{sk}' citada em {', '.join(quem[:6])} não foi encontrada (.claude/skills/{sk}/SKILL.md)")
+        avisos.append(f"skill '{sk}' citada em {', '.join(quem[:6])} não foi encontrada (.agents/skills/{sk}/SKILL.md ou .claude/skills/{sk}/SKILL.md)")
     sempre_ativas = [d.id for d in ids.values() if d.tipo == "caracteristica" and d.meta.get("status") == "ativa" and d.meta.get("sempre") is True]
     if len(sempre_ativas) > MAX_SEMPRE:
         avisos.append(f"{len(sempre_ativas)} características ativas com sempre=true (recomendado até {MAX_SEMPRE}): "
