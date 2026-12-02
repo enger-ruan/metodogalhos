@@ -1,5 +1,8 @@
 # Método Galhos
 
+> [!WARNING]
+> **Skill em fase de testes.** Ainda não use em projetos reais ou em produção. Por enquanto, teste em projetos novos, de exemplo ou numa cópia do seu projeto. Em projetos em andamento, a migração move arquivos e faz commits, e alguns pontos ainda estão sendo corrigidos. Se encontrar um problema, abra uma issue.
+
 **O contexto é do projeto, não do chat.**
 
 Método Galhos é um jeito de organizar projetos feitos com IA para que nada dependa da memória de uma sessão. Regras, decisões, etapas e o porquê de cada escolha ficam no próprio projeto, em arquivos Markdown versionados e ligados entre si por IDs. Cada sessão da IA lê só o que a tarefa precisa, termina com teste e commit, e a próxima sessão, de qualquer IA ou pessoa, continua de onde a anterior parou.
